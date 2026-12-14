@@ -5,9 +5,13 @@ description: Застосовуй, коли потрібно налаштува�
 
 # Build and Test
 
-Налаштуй збірку й тестування Rust-проєкту, коли наявні `src/lib.rs` і `src/main.rs`.
+## Вхід
 
-## Очікувані файли
+У корені проєкту наявні `src/lib.rs` і `src/main.rs`. Бібліотека експортує `hello_lib::add`, а пакет має назву `hello`.
+
+## Вихід
+
+Налаштуй збірку й тестування проєкту та створи такі файли:
 
 - `Cargo.toml`:
 
@@ -48,9 +52,17 @@ description: Застосовуй, коли потрібно налаштува�
   cp target/release/hello dist/hello
   ```
 
-- `ci.bat` — Windows-скрипт, який виконує `cargo build --release`, потім `cargo test --release`, створює `dist/` за потреби та копіює `target\release\hello.exe` у `dist\hello.exe`. Після кожної команди перевіряй `%errorlevel%` і негайно заверши скрипт з ненульовим кодом, якщо команда завершилась помилкою. Наприклад, після кожної команди:
+- `ci.bat` — Windows-скрипт, який виконує ті самі кроки, створює `dist/` до копіювання та після кожної команди перевіряє `%errorlevel%`. Завершуй скрипт із ненульовим кодом при першій помилці. Виконуваний файл має шлях `target\release\hello.exe`, копія — `dist\hello.exe`. Орієнтуйся на такий порядок:
 
   ```bat
+  @echo off
+  cargo build --release
+  if errorlevel 1 exit /b %errorlevel%
+  cargo test --release
+  if errorlevel 1 exit /b %errorlevel%
+  if not exist dist mkdir dist
+  if errorlevel 1 exit /b %errorlevel%
+  copy /Y target\release\hello.exe dist\hello.exe
   if errorlevel 1 exit /b %errorlevel%
   ```
 
