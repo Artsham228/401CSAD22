@@ -5,9 +5,13 @@ description: Застосовуй, коли потрібно створити а
 
 # GitHub Actions
 
-Створи або перевір workflow `.github/workflows/ci.yml` для запуску на `develop` і `master`. Workflow має делегувати збірку й тести скриптам проєкту, а після успіху завантажувати артефакт із `dist/`.
+## Вхід
 
-## Очікувана конфігурація
+У корені репозиторію наявні `ci.sh` і `ci.bat`. Workflow має запускатися для гілок `develop` і `master`.
+
+## Вихід
+
+Створи або перевір workflow `.github/workflows/ci.yml`. Він має делегувати збірку й тести скриптам проєкту, а після успіху завантажувати артефакт із `dist/`.
 
 - Тригери `push` і `pull_request`, кожен лише для гілок `develop` та `master`.
 - Одна job зі strategy matrix:

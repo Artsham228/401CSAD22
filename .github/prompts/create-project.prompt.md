@@ -26,18 +26,21 @@ agent: build-engineer
 
 - `src/lib.rs`
 - `src/main.rs`
+- `Cargo.toml` із пакетом `hello` та бібліотечним crate `hello_lib`.
 
 Створи інші файли або каталоги лише якщо цього вимагає зазначений skill.
 
 ## Команди перевірки
 
-Перевір, що `src/main.rs` існує. У Windows використовуй:
+Перевір, що `src/main.rs` і `src/lib.rs` існують. У Windows використовуй:
 
 ```powershell
 Test-Path -LiteralPath 'src\main.rs'
+Test-Path -LiteralPath 'src\lib.rs'
 ```
 
-Результат має бути `True`. Також перевір стан репозиторію командою `git status --short`.
+Для обох файлів результат має бути `True`. Також перевір стан репозиторію командою `git status --short`.
+Переконайся, що `Cargo.toml` містить секції `[package]`, `[lib]` і `[[bin]]` зі шляхами `src/lib.rs` та `src/main.rs`.
 
 ## Повідомлення про помилку
 
